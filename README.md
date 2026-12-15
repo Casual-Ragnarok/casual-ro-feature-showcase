@@ -1,6 +1,6 @@
 # 随缘仙境 · 特色介绍
 
-玩家向特色展示站，首个特色为 **PokeWorld 口袋妖怪世界**。
+玩家向特色展示站。首页按 DLC 编号排列 15 项特色，支持分类筛选、关键词搜索和单项链接（如 `#dlc-0011`）。未分配的编号留空，章节预览单独标明开放状态。PokeWorld 保留独立玩法页与图鉴。
 
 - 特色目录：https://casual-ragnarok.github.io/casual-ro-feature-showcase/
 - PokeWorld：https://casual-ragnarok.github.io/casual-ro-feature-showcase/pokeworld/

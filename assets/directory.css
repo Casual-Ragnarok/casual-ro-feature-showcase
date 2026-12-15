@@ -1,0 +1,90 @@
+.feature-home .feature-directory { padding-top: 42px; padding-bottom: 72px; }
+.feature-home .directory-heading { margin-bottom: 30px; }
+.feature-home .directory-heading h1 { font-size: clamp(30px, 3.4vw, 46px); }
+.feature-home .directory-heading .eyebrow,
+.guide-heading .eyebrow { margin: 0 0 9px; color: #a85679; font-size: 10px; letter-spacing: .2em; }
+.guide-jump { position: absolute; right: 0; bottom: 10px; color: #974462; font-size: 14px; }
+.guide-jump span { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid #eacbd7; border-radius: 50%; margin-left: 6px; }
+.guide-jump:hover span { background: #fbe8ee; }
+.feature-home .feature-cover-copy { padding: clamp(26px, 3vw, 42px); }
+.dlc-guide { margin-top: 55px; color: #694859; }
+.dlc-guide, .dlc-guide details { scroll-margin-top: 110px; }
+.dlc-guide [hidden] { display: none; }
+.guide-heading, .guide-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.guide-heading h2 { font: 600 30px/1.3 var(--body); letter-spacing: .06em; margin: 0; }
+.guide-heading > p, .guide-result { margin: 0; color: #886675; font-size: 13px; }
+.guide-heading > p { align-self: end; margin-bottom: 4px; }
+.guide-tools { margin: 22px 0; }
+.guide-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.guide-filters button, .guide-search {
+  font: 500 14px/1.5 var(--body); color: #7a5367; background: #fffdfc;
+  border: 1px solid #efdbe3; border-radius: 24px; padding: 10px 17px;
+}
+.guide-filters button { cursor: pointer; }
+.guide-filters button:hover { border-color: #ca7d9b; }
+.guide-filters button[aria-pressed="true"] { color: #fff; background: #ab5277; border-color: #ab5277; }
+.guide-search { display: flex; align-items: center; gap: 9px; width: min(315px, 33%); }
+.dlc-guide svg { width: 21px; height: 21px; flex: none; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
+.guide-search svg { color: #b16e8c; width: 18px; height: 18px; }
+.guide-search input { font: inherit; color: inherit; background: transparent; padding: 0; min-width: 0; width: 100%; border: none; outline: none; }
+.guide-search input::placeholder { color: #90707e; }
+.guide-search:focus-within, .dlc-guide :focus-visible:not(input), .guide-jump:focus-visible { outline: 2px solid #ac5077; outline-offset: 3px; }
+.guide-result { margin: 0 0 18px; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; align-items: start; }
+.guide-grid details {
+  --accent: #aa5075; --tint: #fae8ee;
+  background: #fffdfc; border: 1px solid #eedbe3; border-radius: 22px;
+  box-shadow: 0 5px 16px #85415a06; transition: border-color .2s, box-shadow .2s;
+}
+.guide-grid [data-category="探索养成"] { --accent: #517963; --tint: #e7f2e8; }
+.guide-grid [data-category="对战竞技"] { --accent: #795f9d; --tint: #f2ebfa; }
+.guide-grid [data-category="日常陪伴"] { --accent: #9c6034; --tint: #fdf0df; }
+.guide-grid details:hover, .guide-grid details[open] { border-color: #d7a2b8; box-shadow: 0 6px 18px #85415a0d; }
+.guide-grid summary { display: block; list-style: none; cursor: pointer; padding: 22px 24px; border-radius: inherit; }
+.guide-grid summary::-webkit-details-marker { display: none; }
+.guide-meta { display: flex; align-items: center; gap: 12px; color: var(--accent); font: 600 12px/1.5 var(--body); letter-spacing: .1em; }
+.guide-meta svg { box-sizing: border-box; background: var(--tint); padding: 9px; width: 40px; height: 40px; border-radius: 14px; }
+.guide-preview { color: #91512b; background: #fff0dc; font: 500 12px/1.8 var(--body); letter-spacing: 0; padding: 1px 8px; border-radius: 8px; }
+.guide-toggle { position: relative; margin-left: auto; width: 18px; height: 18px; color: #a57186; }
+.guide-toggle::before, .guide-toggle::after { content: ""; position: absolute; left: 2px; top: 8px; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
+.guide-toggle::after { transform: rotate(90deg); }
+[open] .guide-toggle::after { display: none; }
+.guide-grid strong { display: block; margin: 14px 0 7px; font-size: 20px; line-height: 1.45; font-weight: 600; }
+.guide-blurb, .guide-more { display: block; color: #795b69; font-size: 14px; line-height: 1.9; }
+.guide-more { margin: 0 24px; padding: 16px 0 20px; border-top: 1px dashed #ead2de; }
+.guide-more p { margin: 0; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+.guide-links a { color: #a14368; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 701px) {
+  .guide-blurb { min-height: 3.8em; }
+}
+@media (max-width: 1100px) {
+  .guide-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .guide-heading, .guide-tools { align-items: start; flex-direction: column; gap: 12px; }
+  .guide-heading > p { align-self: start; }
+  .guide-search { width: 100%; }
+  .guide-grid summary { padding-inline: 18px; }
+  .guide-more { margin-inline: 18px; }
+}
+@media (max-width: 700px) {
+  .feature-home .feature-directory { padding: 30px 0 42px; margin: 0 16px; }
+  .feature-home .directory-heading { margin-bottom: 18px; }
+  .feature-home .directory-heading h1 { font-size: clamp(22px, 6.6vw, 32px); letter-spacing: .03em; }
+  .feature-home .directory-heading .eyebrow { font-size: 9px; }
+  .guide-jump { position: static; align-self: flex-start; margin-top: 8px; font-size: 13px; }
+  .guide-jump span { width: 24px; height: 24px; }
+  .feature-home .feature-cover-copy { padding: 22px 18px; }
+  .feature-home .feature-cover-copy > p { margin: 14px 0; }
+  .feature-home .feature-cover-image { aspect-ratio: 1376/768; }
+  .dlc-guide { margin-top: 38px; }
+  .dlc-guide, .dlc-guide details { scroll-margin-top: 142px; }
+  .guide-heading h2 { font-size: 25px; }
+  .guide-tools { margin: 14px 0 16px; }
+  .guide-filters { width: 100%; gap: 4px; }
+  .guide-filters button { flex: auto; padding: 9px 4px; font-size: clamp(12px,3.2vw,14px); white-space: nowrap; }
+  .guide-search input { font-size: 16px; }
+  .guide-grid { grid-template-columns: 1fr; gap: 13px; }
+  .guide-grid summary { padding: 18px 19px; }
+  .guide-grid strong { font-size: 18px; margin-top: 11px; }
+  .guide-more { margin: 0 19px; }
+}

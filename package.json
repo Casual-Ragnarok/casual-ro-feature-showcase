@@ -5,7 +5,7 @@
   "type": "module",
   "description": "随缘仙境玩家向特色介绍",
   "scripts": {
-    "check": "node --check assets/world.js && node --check assets/dex.js && node --check assets/dex-data.js && node tools/check.mjs",
+    "check": "node --check assets/directory.js && node --check assets/world.js && node --check assets/dex.js && node --check assets/dex-data.js && node tools/check.mjs",
     "build": "node tools/build.mjs"
   },
   "engines": {

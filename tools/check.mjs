@@ -26,3 +26,20 @@ const intro=await readFile(resolve(root,'pokeworld/index.html'),'utf8');const ca
 for(const page of ['index.html','pokeworld/index.html','pokeworld/pokedex/index.html']){const html=await readFile(resolve(root,page),'utf8');assert(html.includes('data-site="features"')&&html.includes('shared/site.js')&&html.includes('assets/favicon.svg?v=sakura'),'Shared footer entry and favicon missing');}
 
 const listing=await readFile(resolve(root,'index.html'),'utf8');assert(listing.includes('<article class="feature-cover"')&&listing.includes('class="feature-card-actions"'));assert(!listing.includes('class="directory-note"'));for(const html of [listing,intro]){const actions=html.match(/<div class="(?:feature-card-actions|hero-actions)">([\s\S]*?)<\/div>/)[1];assert.equal((actions.match(/class="action-icon"/g)||[]).length,2);assert(!/[↗↓→]/.test(actions),'No arrow icons in the four action buttons');}
+
+const entries=[...listing.matchAll(/<details[^>]* id="dlc-(\d{4})" data-category="([^"]+)">([\s\S]*?)<\/details>/g)];
+const numbers=['0000','0001','0002','0003','0005','0006','0007','0008','0009','0010','0011','0012','0013','0014','0015'];
+assert.deepEqual(entries.map(entry=>entry[1]),numbers,'DLC directory order or numbering changed');
+assert(listing.includes('浏览 '+entries.length+' 项 DLC'));
+for (const [,number,category,body] of entries) {
+  assert(body.includes('DLC-'+number) && body.includes('<strong>') && body.includes('class="guide-more"'));
+  assert(listing.includes('>'+category+'</button>'),'Missing category button');
+  if(number==='0005')assert(body.includes('暂未开放'));
+  if(number==='0011')assert(body.includes('href="pokeworld/"') && body.includes('href="pokeworld/pokedex/"'));
+}
+const directory=await readFile(resolve(root,'assets/directory.js'),'utf8');
+assert(!/fetch\(|innerHTML|localStorage|https?:/.test(directory));
+for (const text of [listing,directory,await readFile(resolve(root,'assets/directory.css'),'utf8')]) {
+  assert(!prohibited.test(text) && !/\uFFFD|_cro[\\/]|#(?:include|define|ifdef)|CasualRO_DLC_|BOT_INTERNAL_TOKEN|\.\w*cpp\b|\.hpp\b|sourceMappingURL|casual-ro-server/i.test(text),'Unexpected internal content in feature directory');
+}
+console.log('PASS: ordered DLC directory, preview status, public-only assets and PokeWorld links.');
