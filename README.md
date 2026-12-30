@@ -1,27 +1,27 @@
 # 随缘仙境 · 特色介绍
 
-玩家向特色展示站。首页按 DLC 编号排列 15 项特色，支持分类筛选、关键词搜索和单项链接（如 `#dlc-0011`）。未分配的编号留空，章节预览单独标明开放状态。PokeWorld 保留独立玩法页与图鉴。
+[特色介绍](https://feature.casualro.top/)收录 16 项特色。可以在封面切换团队战场、世界隐藏任务、口袋妖怪世界、符文石碑和北桥钓鱼，也可以按分类、关键词或 DLC 编号找玩法。
 
-- 特色目录：https://casual-ragnarok.github.io/casual-ro-feature-showcase/
-- PokeWorld：https://casual-ragnarok.github.io/casual-ro-feature-showcase/pokeworld/
-- 官网：https://casualro.top/
+- [北桥钓鱼](https://feature.casualro.top/dlc/0215/)可以按水域挑钓点，查看鱼饵、控线和抽奖方法。
+- [十三种团队战场](https://feature.casualro.top/dlc/0009/)可以逐场查看胜利条件和队伍分工。
+- [世界隐藏任务](https://feature.casualro.top/dlc/0012/)可以按职业比较宝箱的两条路线。
+- [口袋妖怪世界](https://feature.casualro.top/pokeworld/)另有独立的[口袋妖怪图鉴](https://feature.casualro.top/pokeworld/pokedex/)。
 
-本仓库仅维护公开介绍页面、前端交互和名称形态图鉴。没有服务端源码、数据库、NPC脚本、精灵资源目录或GRF资源。示意内容不等于已开放承诺，以官网公告及游戏实际内容为准。
+目录沿用展示站编号和分享锚点（如 `#dlc-0011`），未分配的编号留空。玩法依据本服配置与脚本撰写，插画及对话示例用于情境展示。实际开放内容以[官网](https://casualro.top/)公告和游戏内提示为准。章节冒险暂未开放。
 
-## 本地检查与发布
+## 页面与素材
 
-Node.js 22+，无需第三方依赖：
+`tools/stories.json` 保存公开文案。编辑后用 Node.js 22+ 在仓库根目录执行以下命令，无需安装依赖。
 
 ```
+npm run generate
 npm run check
 npm run build
 ```
 
-GitHub Actions 从 main 构建，Pages 仅发布 dist 的白名单静态文件，不发布仓库其他内容。站点使用 GitHub Actions 和 GitHub Pages 默认地址。feature.casualro.top 当前无DNS记录；如需启用，先在DNS服务商添加 CNAME feature → casual-ragnarok.github.io，待解析及证书就绪后再绑定。
+生成器维护首页和 `dlc/` 下的 15 个静态专题，口袋妖怪世界及图鉴单独维护。检查会核对源码和生成页面是否一致。GitHub Actions 从 main 构建，Pages 仅发布 `dist` 中白名单允许的文件。
 
-主题插画由内置 imagegen 生成，提示词方向为“原创手绘幻想地貌、林间小径、溪流与远方城镇，无角色、无文字”。它是概念插画，并非游戏截图或从游戏包提取的图档。口袋妖怪及 Ragnarok Online 相关名称与角色权益归各自权利人所有，本站非官方联名。
-
-原创插画文件：`assets/pokeworld-journey.webp`（由生成PNG转换为WebP，仅作网页压缩，未使用游戏图档）。
+15 张原创主题插画由内置 imagegen 生成，详见[封面提示词](tools/cover-prompts.md)。详情页采用 WebP 大图，目录按需加载缩略图。口袋妖怪及 Ragnarok Online 相关名称与角色权益归各自权利人所有，本站非官方联名。
 
 ## 口袋妖怪图鉴
 
@@ -33,4 +33,4 @@ GitHub Actions 从 main 构建，Pages 仅发布 dist 的白名单静态文件�
 
 小智帽普通及闪光皮卡丘归为羁绊形态；圣诞帽普通及闪光皮卡丘归为圣诞时装。图鉴取消预设关键词按钮，保留自由检索与形态下拉筛选。
 
-图鉴独立入口：`pokeworld/pokedex/`。特色介绍首屏提供并排的探险手册与图鉴按钮，图鉴页保留完整官网导航及返回玩法介绍入口。
+图鉴独立入口：`pokeworld/pokedex/`。切换至口袋妖怪世界封面即可看到并排的玩法介绍与图鉴按钮，图鉴页保留完整官网导航及返回玩法介绍入口。

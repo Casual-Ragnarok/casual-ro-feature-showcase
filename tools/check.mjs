@@ -1,14 +1,15 @@
+import { numbers, chapterPages } from './chapters.mjs';
 import assert from 'node:assert/strict';
 import {readFile,access,readdir} from 'node:fs/promises';
 import {resolve,dirname,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const prohibited=/AegisName|SourceArchive|petskillattack|CaptureRate|pokemon_(?:mob|pet|item)_db|[DR]:[\\/]|\.(?:grf|spr|act|yml|ya?ml|csv|sql|zip)(?:["'\s?]|$)/i;
-for(const name of ['index.html','pokeworld/index.html','pokeworld/pokedex/index.html']){
+for(const name of [...chapterPages,'index.html','pokeworld/index.html','pokeworld/pokedex/index.html']){
  const text=await readFile(resolve(root,name),'utf8');assert(!prohibited.test(text),`Non-public content in ${name}`);
  assert(text.includes('https://repos.casualro.top/shared/site.css')&&text.includes('data-site="features"'),'Central theme missing');
  assert(text.includes('https://repos.casualro.top/shared/site.js'),'Central navigation/footer missing');
- for(const [,url] of text.matchAll(/(?:src|href)="([^"#]+)"/g))if(!/^(https?:|mailto:)/.test(url))await access(resolve(dirname(resolve(root,name)),url.split(/[?#]/)[0]));
+ for(const [,url] of text.matchAll(/(?:src|href)="([^"#]+)"/g))if(!/^(https?:|mailto:)/.test(url))await access(resolve(dirname(resolve(root,name)),url.split(/[?#]/)[0].replace(/\/$/,"/index.html")));
 }
 const script=await readFile(resolve(root,'assets/world.js'),'utf8');assert(!prohibited.test(script));assert(!/fetch\(|localStorage|innerHTML|https?:/.test(script),'No external data or script injection');
 for(const entry of (await readdir(resolve(root,'assets'))).filter(name=>name!=='dex'))assert(['.webp','.jpg','.svg','.css','.js'].includes(extname(entry)),'Unexpected public asset');
@@ -25,21 +26,47 @@ const intro=await readFile(resolve(root,'pokeworld/index.html'),'utf8');const ca
 
 for(const page of ['index.html','pokeworld/index.html','pokeworld/pokedex/index.html']){const html=await readFile(resolve(root,page),'utf8');assert(html.includes('data-site="features"')&&html.includes('shared/site.js')&&html.includes('assets/favicon.svg?v=sakura'),'Shared footer entry and favicon missing');}
 
-const listing=await readFile(resolve(root,'index.html'),'utf8');assert(listing.includes('<article class="feature-cover"')&&listing.includes('class="feature-card-actions"'));assert(!listing.includes('class="directory-note"'));for(const html of [listing,intro]){const actions=html.match(/<div class="(?:feature-card-actions|hero-actions)">([\s\S]*?)<\/div>/)[1];assert.equal((actions.match(/class="action-icon"/g)||[]).length,2);assert(!/[↗↓→]/.test(actions),'No arrow icons in the four action buttons');}
+const listing=await readFile(resolve(root,'index.html'),'utf8');
+assert(listing.includes('<article class="feature-cover"'));
+for(const html of [listing.match(/id="cover-0011"[\s\S]*?<\/article>/)[0],intro]){
+  const actions=html.match(/<div class="(?:feature-card-actions|hero-actions)">([\s\S]*?)<\/div>/)[1];
+  assert.equal((actions.match(/class="action-icon"/g)||[]).length,2);
+  assert(!/[↗↓→]/.test(actions));
+}
 
-const entries=[...listing.matchAll(/<details[^>]* id="dlc-(\d{4})" data-category="([^"]+)">([\s\S]*?)<\/details>/g)];
-const numbers=['0000','0001','0002','0003','0005','0006','0007','0008','0009','0010','0011','0012','0013','0014','0015'];
+const entries=[...listing.matchAll(/<article class="story-card" id="dlc-(\d{4})" data-category="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
 assert.deepEqual(entries.map(entry=>entry[1]),numbers,'DLC directory order or numbering changed');
+assert(listing.includes('aria-controls="cover-0215"') && numbers.includes('0215'));
 assert(listing.includes('浏览 '+entries.length+' 项 DLC'));
-for (const [,number,category,body] of entries) {
-  assert(body.includes('DLC-'+number) && body.includes('<strong>') && body.includes('class="guide-more"'));
+for(const [,number,category,body] of entries) {
+  assert(body.includes('DLC-'+number) && body.includes('<h3>') && body.includes('class="feature-card-actions"'));
   assert(listing.includes('>'+category+'</button>'),'Missing category button');
-  if(number==='0005')assert(body.includes('暂未开放'));
-  if(number==='0011')assert(body.includes('href="pokeworld/"') && body.includes('href="pokeworld/pokedex/"'));
+  if(number==='0005') assert(body.includes('暂未开放'));
+  if(number==='0011') {
+    assert(body.includes('href="pokeworld/"') && body.includes('href="pokeworld/pokedex/"'));
+    continue;
+  }
+  assert(body.includes('href="dlc/'+number+'/"') && body.includes('src="assets/thumb-'+number+'.webp"'));
+  const html=await readFile(resolve(root,'dlc',number,'index.html'),'utf8');
+  assert(html.includes('href="../../#dlc-'+number+'"'));
+  assert(html.includes('src="../../assets/cover-'+number+'.webp"'));
+  assert(html.includes('assets/favicon.svg?v=sakura') && html.includes('assets/directory.js'));
+  if(number==='0215') {
+    assert(html.includes('https://wiki.casualro.top/guides/fishing.html'));
+    for(const zone of ['溪流 · 26 种','观赏 · 21 种','海湾 · 33 种']) assert(html.includes(zone));
+  }
+  assert.equal((html.match(/<li>/g)||[]).length,3);
+  assert.equal((html.match(/<h1>/g)||[]).length,1);
+  assert.equal(html.includes('暂未开放'),number==='0005');
+  assert.equal((html.match(/aria-controls="choice-/g)||[]).length,number==='0009'?13:number==='0005'?2:3);
 }
 const directory=await readFile(resolve(root,'assets/directory.js'),'utf8');
 assert(!/fetch\(|innerHTML|localStorage|https?:/.test(directory));
-for (const text of [listing,directory,await readFile(resolve(root,'assets/directory.css'),'utf8')]) {
-  assert(!prohibited.test(text) && !/\uFFFD|_cro[\\/]|#(?:include|define|ifdef)|CasualRO_DLC_|BOT_INTERNAL_TOKEN|\.\w*cpp\b|\.hpp\b|sourceMappingURL|casual-ro-server/i.test(text),'Unexpected internal content in feature directory');
+const pages=await Promise.all(chapterPages.map(name=>readFile(resolve(root,name),'utf8')));
+for (const text of [listing,...pages,directory,await readFile(resolve(root,'assets/directory.css'),'utf8')]) {
+  assert(!prohibited.test(text) && !/\?{3,}|\uFFFD|_cro[\\/]|#(?:include|define|ifdef)|CasualRO_DLC_|BOT_INTERNAL_TOKEN|\.\w*cpp\b|\.hpp\b|sourceMappingURL|casual-ro-server/i.test(text),'Unexpected internal content in feature directory');
+  const ids=[...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size);
+  for(const [,id] of text.matchAll(/aria-controls="([^"]+)"/g)) assert(ids.includes(id),'Missing panel '+id);
 }
-console.log('PASS: ordered DLC directory, preview status, public-only assets and PokeWorld links.');
+console.log(`PASS: ${entries.length} ordered features, ${chapterPages.length} illustrated chapters, all 13 battlefields, preview status and PokeWorld links.`);
