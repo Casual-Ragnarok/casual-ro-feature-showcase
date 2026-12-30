@@ -15,7 +15,7 @@ const featured = ['0009', '0012', '0011', '0007', '0215'].map(get);
 function page(body, s) {
   const prefix = s ? '../../' : '';
   const title = (s ? s.title + ' · ' : '') + '特色介绍 · 随缘仙境';
-  const description = s ? s.blurb : '翻开随缘仙境的冒险手册，跟队友夺旗，去沙漠寻找古老装备，去北桥钓鱼，带着精灵球出发。按玩法、关键词或 DLC 编号找到你的下一站。';
+  const description = s ? s.blurb : '查看随缘仙境的团队战场、北桥钓鱼、口袋妖怪世界、隐藏任务等玩法，查询入口、奖励和操作方法。';
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -114,6 +114,7 @@ function story(s) {
         ${s.options.map(([label],i) => `<button aria-controls="choice-${i}">${label}</button>`).join('')}
       </div>
       <div aria-live="polite">${s.options.map((o,i)=>option(s,o,i)).join('\n')}</div>
+      ${preview(s) ? '<a class="wiki-link" href="https://wiki.casualro.top/episodes.html#EP19">查看 EP 章节时间线 ↗</a>' : ''}
       ${s.wiki ? `<a class="wiki-link" href="https://wiki.casualro.top/guides/${s.wiki}.html">${s.wikiLabel} ↗</a>` : ''}
     </section>
     <section class="route">
@@ -121,10 +122,10 @@ function story(s) {
       <ol>${s.steps.map(([heading,text]) => `<li><h3>${heading}</h3><p>${text}</p></li>`).join('\n')}</ol>
     </section>
   </div>
-  <p class="imprint">主题插画为场景想象。玩法开放范围与实际设置以各服公告和游戏内提示为准。</p>
+  <p class="imprint">封面为主题插画。开放时间和实际规则以各服公告为准。</p>
 </article>
 <section>
-  <div class="shelf-heading"><h2>下一站</h2>${back}</div>
+  <div class="shelf-heading"><h2>相关玩法</h2>${back}</div>
   <div class="story-grid related">${s.related.map(id=>card(get(id),'../../')).join('\n')}</div>
 </section>`,s);
 }

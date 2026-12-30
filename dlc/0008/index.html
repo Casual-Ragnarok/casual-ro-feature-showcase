@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>个人 PvP 模式 · 特色介绍 · 随缘仙境</title>
-<meta name="description" content="草丛那边也有个开着 PvP 的冒险者。要绕道，还是把最后一瓶药留给他？">
+<meta name="description" content="输入 @pk 开启野外对战。只有同样开启模式的非队友能与你交手，落败会损失经验。">
 <meta name="theme-color" content="#fff9f7">
 <link rel="canonical" href="https://feature.casualro.top/dlc/0008/">
 <meta property="og:title" content="个人 PvP 模式 · 特色介绍 · 随缘仙境">
-<meta property="og:description" content="草丛那边也有个开着 PvP 的冒险者。要绕道，还是把最后一瓶药留给他？">
+<meta property="og:description" content="输入 @pk 开启野外对战。只有同样开启模式的非队友能与你交手，落败会损失经验。">
 <meta property="og:image" content="https://feature.casualro.top/assets/cover-0008.webp">
 <link rel="icon" href="../../assets/favicon.svg?v=sakura" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
@@ -23,42 +23,41 @@
 <article>
   <div class="chapter">
     <div class="picture"><img src="../../assets/cover-0008.webp" srcset="../../assets/thumb-0008.webp 640w, ../../assets/cover-0008.webp 1672w" sizes="(max-width:940px) 92vw, 696px" alt="两位剑士迎着夕阳在风车下交锋" width="640" height="360" fetchpriority="high"></div>
-    <div class="cover-copy"><h1>个人 PvP 模式</h1><h2>下一场决斗，就在练级路上。</h2><p>按本服默认设置，开着个人 PvP 练级，经验和掉率各提高 10%。一旦被对手击倒，可能损失经验，还会短暂禁言。碰见背后那位剑士之前，你愿意拿多少练级进度来冒险？</p></div>
+    <div class="cover-copy"><h1>个人 PvP 模式</h1><h2>野外练级多拿 10% 经验和掉率</h2><p>练级时开启个人 PvP，默认经验和掉率各提高 10%。在允许对战的地图上，遇到其他开启模式的玩家就能直接交手。击杀者可以获得对手实际损失的经验。</p></div>
   </div>
   <div class="reading">
     <section data-switch class="encounter">
-      <h2>眼前这个人，能交手吗？</h2>
+      <h2>交战规则</h2>
       <div class="choices" data-controls hidden>
-        <button aria-controls="choice-0">迎面来的剑士</button><button aria-controls="choice-1">采集路过的商人</button><button aria-controls="choice-2">同队的牧师</button>
+        <button aria-controls="choice-0">对手</button><button aria-controls="choice-1">队友</button><button aria-controls="choice-2">死亡惩罚</button>
       </div>
       <div aria-live="polite"><div data-panel id="choice-0" class="scene">
-  <small>迎面来的剑士</small><h3>两个人都开了模式</h3><p>在允许个人 PvP 的普通地图，只要双方都开启模式、又不在同一队，就要把彼此当成潜在对手。先看好自己的血量和退路。</p>
+  <small>对手</small><h3>双方都要开启 PvP</h3><p>在允许个人 PvP 的普通地图，两名开启模式且不在同一队的玩家互为敌对。没有开启模式的路人不会被卷入。</p>
 </div>
 <div data-panel id="choice-1" class="scene">
-  <small>采集路过的商人</small><h3>只有你开了模式</h3><p>对方没有开启个人 PvP，你们就不会因为这项开关成为敌人。收起武器，各自赶路吧。</p>
+  <small>队友</small><h3>同队仍可互相支援</h3><p>双方都开了 PvP，只要还在同一队就保持队友关系。战场、公会战和决斗各自使用原有规则。</p>
 </div>
 <div data-panel id="choice-2" class="scene">
-  <small>同队的牧师</small><h3>队友还是队友</h3><p>就算两个人都开着个人 PvP，同一队里的牧师也能安心跟你同行。进了战场或公会战地图，记得改看当地的对战规则。</p>
+  <small>死亡惩罚</small><h3>默认禁言 1 分钟</h3><p>死亡时默认扣除升到下一级所需经验的 10%，最多扣掉当前已有的经验。已满级的对应经验不扣。</p>
 </div></div>
     </section>
     <section class="route">
-      <h2>约战之前，先看好退路</h2>
-      <ol><li><h3>选好地图</h3><p>用 @pk 切换模式。普隆德拉和西门外的 prt_fild05 都限制开启，约战要另找允许切换的地方。</p></li>
-<li><h3>算好冷却</h3><p>开启后要等 60 秒才能关闭。玩家之间造成伤害，双方的等待时间都会重新计算。刚挨了一剑，马上输入指令可躲不掉下一剑。</p></li>
-<li><h3>再决定返场</h3><p>关闭后默认要等 120 秒才能重新开启。实际冷却看游戏提示，想连续打几场也可以改约团队战场。</p></li></ol>
+      <h2>开启与关闭</h2>
+      <ol><li><h3>输入 @pk</h3><p>再次输入可以关闭。普隆德拉和西门外的 prt_fild05 限制开启，死亡、变身或决斗期间也无法开启。</p></li>
+<li><h3>切换冷却</h3><p>开启后至少等 60 秒才能关闭。玩家间造成伤害时双方重新计时。关闭后再开要等 120 秒。</p></li></ol>
     </section>
   </div>
-  <p class="imprint">主题插画为场景想象。玩法开放范围与实际设置以各服公告和游戏内提示为准。</p>
+  <p class="imprint">封面为主题插画。开放时间和实际规则以各服公告为准。</p>
 </article>
 <section>
-  <div class="shelf-heading"><h2>下一站</h2><a href="../../#dlc-0008">← 返回特色目录</a></div>
-  <div class="story-grid related"><article class="story-card" id="dlc-0009" data-category="对战竞技" data-keywords="战场 13 夺旗 足球 炸弹人 据点 “你扛旗，我掩护。”" style="--tone:#a3394c">
+  <div class="shelf-heading"><h2>相关玩法</h2><a href="../../#dlc-0008">← 返回特色目录</a></div>
+  <div class="story-grid related"><article class="story-card" id="dlc-0009" data-category="对战竞技" data-keywords="战场 13 夺旗 足球 炸弹人 据点 夺旗、攻城，还有波利足球" style="--tone:#a3394c">
   <div class="picture"><img src="../../assets/thumb-0009.webp" alt="红旗手冲过城堡石桥，身旁的骑士举盾掩护" width="640" height="360" loading="lazy" decoding="async"></div>
-  <div class="card-copy"><p class="caption">DLC-0009 <span>对战竞技</span></p><h3>十三种团队战场</h3><p>旗手离家只差一座桥，追兵就在身后。你是冲上去补最后一刀，还是回头替她挡一下？</p><div class="feature-card-actions"><a href="../../dlc/0009/" aria-label="十三种团队战场 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
+  <div class="card-copy"><p class="caption">DLC-0009 <span>对战竞技</span></p><h3>十三种团队战场</h3><p>十三种战场轮换开放。抢旗要跑两趟，死斗全队共用 50 条命。想踢球就去波利足球，点一下波利就能射门。</p><div class="feature-card-actions"><a href="../../dlc/0009/" aria-label="十三种团队战场 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
 </article>
-<article class="story-card" id="dlc-0014" data-category="对战竞技" data-keywords="@power @ko 排名 装备 只换一件装备，能追上他吗？" style="--tone:#945912">
+<article class="story-card" id="dlc-0014" data-category="对战竞技" data-keywords="@power @ko 排名 装备 全服前十和你的排名，输入 @ko 就能看" style="--tone:#945912">
   <div class="picture"><img src="../../assets/thumb-0014.webp" alt="公会大厅里，年轻的冒险者举起金色奖杯" width="640" height="360" loading="lazy" decoding="async"></div>
-  <div class="card-copy"><p class="caption">DLC-0014 <span>对战竞技</span></p><h3>角色战力与 KO 榜</h3><p>昨晚你排第十一，背包里还有一枚没试过的饰品。戴上它，看看离前十还差多少。</p><div class="feature-card-actions"><a href="../../dlc/0014/" aria-label="角色战力与 KO 榜 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
+  <div class="card-copy"><p class="caption">DLC-0014 <span>对战竞技</span></p><h3>角色战力与 KO 榜</h3><p>KO 榜按角色的有效战力排名。换件装备再查一次，就能知道自己离前十还差多少分。</p><div class="feature-card-actions"><a href="../../dlc/0014/" aria-label="角色战力与 KO 榜 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
 </article></div>
 </section>
 </main>

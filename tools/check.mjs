@@ -1,4 +1,5 @@
 import { numbers, chapterPages } from './chapters.mjs';
+import stories from './stories.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import {readFile,access,readdir} from 'node:fs/promises';
 import {resolve,dirname,extname} from 'node:path';
@@ -55,10 +56,15 @@ for(const [,number,category,body] of entries) {
     assert(html.includes('https://wiki.casualro.top/guides/fishing.html'));
     for(const zone of ['溪流 · 26 种','观赏 · 21 种','海湾 · 33 种']) assert(html.includes(zone));
   }
-  assert.equal((html.match(/<li>/g)||[]).length,3);
+  const steps = (html.match(/<li>/g)||[]).length;
+  const story=stories.find(s=>s.id===number);
+  assert(story.steps.length>=2 && story.options.length>=2);
+  assert.equal(steps,story.steps.length);
+  if(number==='0009') assert.equal(story.options.length,13);
+  if(number==='0005') assert(html.includes('episodes.html#EP19'));
   assert.equal((html.match(/<h1>/g)||[]).length,1);
   assert.equal(html.includes('暂未开放'),number==='0005');
-  assert.equal((html.match(/aria-controls="choice-/g)||[]).length,number==='0009'?13:number==='0005'?2:3);
+  assert.equal((html.match(/aria-controls="choice-/g)||[]).length,story.options.length);
 }
 const directory=await readFile(resolve(root,'assets/directory.js'),'utf8');
 assert(!/fetch\(|innerHTML|localStorage|https?:/.test(directory));

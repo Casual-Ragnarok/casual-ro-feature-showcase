@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>角色战力与 KO 榜 · 特色介绍 · 随缘仙境</title>
-<meta name="description" content="昨晚你排第十一，背包里还有一枚没试过的饰品。戴上它，看看离前十还差多少。">
+<meta name="description" content="KO 榜按角色的有效战力排名。换件装备再查一次，就能知道自己离前十还差多少分。">
 <meta name="theme-color" content="#fff9f7">
 <link rel="canonical" href="https://feature.casualro.top/dlc/0014/">
 <meta property="og:title" content="角色战力与 KO 榜 · 特色介绍 · 随缘仙境">
-<meta property="og:description" content="昨晚你排第十一，背包里还有一枚没试过的饰品。戴上它，看看离前十还差多少。">
+<meta property="og:description" content="KO 榜按角色的有效战力排名。换件装备再查一次，就能知道自己离前十还差多少分。">
 <meta property="og:image" content="https://feature.casualro.top/assets/cover-0014.webp">
 <link rel="icon" href="../../assets/favicon.svg?v=sakura" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
@@ -23,42 +23,45 @@
 <article>
   <div class="chapter">
     <div class="picture"><img src="../../assets/cover-0014.webp" srcset="../../assets/thumb-0014.webp 640w, ../../assets/cover-0014.webp 1672w" sizes="(max-width:940px) 92vw, 696px" alt="公会大厅里，年轻的冒险者举起金色奖杯" width="640" height="360" fetchpriority="high"></div>
-    <div class="cover-copy"><h1>角色战力与 KO 榜</h1><h2>只换一件装备，能追上他吗？</h2><p>先记下现在的有效战力，换件装备再查一次。要是数字涨了，最想知道的多半是那位老对手今天有没有上线。即使他已经下线，全服榜上仍能看到他的成绩。</p></div>
+    <div class="cover-copy"><h1>角色战力与 KO 榜</h1><h2>全服前十和你的排名，输入 @ko 就能看</h2><p>榜单列出前十名的角色、职业、等级和战力，你自己的名次单独显示在下方。想看看榜首的配装，输入 @ko 1。对方在线且公开装备时，还能看到时装和影子装备。</p></div>
   </div>
   <div class="reading">
     <section data-switch class="encounter">
-      <h2>在聊天栏输入哪一条？</h2>
+      <h2>战力查询指令</h2>
       <div class="choices" data-controls hidden>
-        <button aria-controls="choice-0">@power</button><button aria-controls="choice-1">@ko</button><button aria-controls="choice-2">@ko 1</button>
+        <button aria-controls="choice-0">@power</button><button aria-controls="choice-1">@ko</button><button aria-controls="choice-2">@ko 1</button><button aria-controls="choice-3">@power 角色名</button>
       </div>
       <div aria-live="polite"><div data-panel id="choice-0" class="scene">
-  <small>@power</small><h3>给自己的两套装备打分</h3><p>查看原始战力、有效战力和四项分数。尽量在相同增益下比较，先只换一个部位。遇到阶段压制，以当前有效战力为准。</p>
+  <small>@power</small><h3>对比两套配装</h3><p>先查一次原始战力、有效战力和四项评分。保持相同的增益状态，只换一个部位再查一次，就能看出这件装备影响了哪项分数。</p>
 </div>
 <div data-panel id="choice-1" class="scene">
-  <small>@ko</small><h3>看看谁占着第十名</h3><p>榜单列出全服前十，底部单独显示你的名次和分数。关掉后重新输入 @ko 就能刷新。排名比较的是战力，击杀数不计分。</p>
+  <small>@ko</small><h3>查看全服排名</h3><p>全服榜也包含离线角色。榜首的战力条是十格，其他人按比例显示。关闭榜单后重新输入 @ko 即可刷新。</p>
 </div>
 <div data-panel id="choice-2" class="scene">
-  <small>@ko 1</small><h3>看看榜首穿了什么</h3><p>把数字换成 1 到 10，查看对应名次的角色、职业、等级、公会和总战力。对方在线并公开装备时，还能看到他的配装。</p>
+  <small>@ko 1</small><h3>查看前十名的角色资料</h3><p>把数字换成 1 到 10，查看对应名次的角色名、职业、等级、公会和总战力。</p>
+</div>
+<div data-panel id="choice-3" class="scene">
+  <small>@power 角色名</small><h3>和在线朋友比较</h3><p>对方公开装备后，可以对比双方的有效战力、输出倾向和对战估算。未公开装备时只能查到总战力。</p>
 </div></div>
     </section>
     <section class="route">
-      <h2>读懂榜上的几个细节</h2>
-      <ol><li><h3>差了几格</h3><p>榜首的战力条是十格，其他人按比例显示。同一格里也可能差了不少分，比较接近的对手要看数字。</p></li>
-<li><h3>名字旁的「约」</h3><p>离线角色通常显示上次保存的战力。缺少记录时，会按存档基础属性估算并标「约」，临时增益和装备可能算不全。</p></li>
-<li><h3>约朋友实测</h3><p>输入 @power 角色名 查询在线朋友。对方公开装备时能进一步比较双方的输出倾向和对战估算。纸面分数接近，就去切磋一场。</p></li></ol>
+      <h2>排名怎么算</h2>
+      <ol><li><h3>有效战力</h3><p>遇到阶段压制时，排名看压制后的分数。击杀次数不计入战力，职业搭配和操作仍然会影响实战胜负。</p></li>
+<li><h3>离线角色</h3><p>优先使用上次保存的战力。没有记录时按存档基础属性估算，数字前会标「约」，装备和临时增益可能算不全。</p></li>
+<li><h3>周榜和月榜</h3><p>RO 助手的周榜只统计近 7 天登录过的角色，月榜统计近一个月登录过的角色。各榜分别计算名次。</p></li></ol>
     </section>
   </div>
-  <p class="imprint">主题插画为场景想象。玩法开放范围与实际设置以各服公告和游戏内提示为准。</p>
+  <p class="imprint">封面为主题插画。开放时间和实际规则以各服公告为准。</p>
 </article>
 <section>
-  <div class="shelf-heading"><h2>下一站</h2><a href="../../#dlc-0014">← 返回特色目录</a></div>
-  <div class="story-grid related"><article class="story-card" id="dlc-0013" data-category="对战竞技" data-keywords="等级压制 战力压制 转职 副本 老朋友回来了，还能一起开荒吗？" style="--tone:#416859">
+  <div class="shelf-heading"><h2>相关玩法</h2><a href="../../#dlc-0014">← 返回特色目录</a></div>
+  <div class="story-grid related"><article class="story-card" id="dlc-0013" data-category="对战竞技" data-keywords="等级压制 战力压制 转职 副本 老角色保留职业，和新角色一起开荒" style="--tone:#416859">
   <div class="picture"><img src="../../assets/thumb-0013.webp" alt="新手和骑士并肩站在通向山顶大门的石阶下" width="640" height="360" loading="lazy" decoding="async"></div>
-  <div class="card-copy"><p class="caption">DLC-0013 <span>对战竞技</span></p><h3>阶段开放与实力压制</h3><p>一个刚换上新盾，一个早已转成高阶职业。站在同一道副本门前，这一回谁来扛第一波？</p><div class="feature-card-actions"><a href="../../dlc/0013/" aria-label="阶段开放与实力压制 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
+  <div class="card-copy"><p class="caption">DLC-0013 <span>对战竞技</span></p><h3>阶段开放与实力压制</h3><p>服务器分阶段开放转职和等级上限。高阶角色可以保留职业回来组队，战斗能力按当前阶段调整。</p><div class="feature-card-actions"><a href="../../dlc/0013/" aria-label="阶段开放与实力压制 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
 </article>
-<article class="story-card" id="dlc-0008" data-category="对战竞技" data-keywords="PK @pk 野外 下一场决斗，就在练级路上。" style="--tone:#9e4a33">
+<article class="story-card" id="dlc-0008" data-category="对战竞技" data-keywords="PK @pk 野外 野外练级多拿 10% 经验和掉率" style="--tone:#9e4a33">
   <div class="picture"><img src="../../assets/thumb-0008.webp" alt="两位剑士迎着夕阳在风车下交锋" width="640" height="360" loading="lazy" decoding="async"></div>
-  <div class="card-copy"><p class="caption">DLC-0008 <span>对战竞技</span></p><h3>个人 PvP 模式</h3><p>草丛那边也有个开着 PvP 的冒险者。要绕道，还是把最后一瓶药留给他？</p><div class="feature-card-actions"><a href="../../dlc/0008/" aria-label="个人 PvP 模式 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
+  <div class="card-copy"><p class="caption">DLC-0008 <span>对战竞技</span></p><h3>个人 PvP 模式</h3><p>输入 @pk 开启野外对战。只有同样开启模式的非队友能与你交手，落败会损失经验。</p><div class="feature-card-actions"><a href="../../dlc/0008/" aria-label="个人 PvP 模式 · 玩法介绍"><svg class="action-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>玩法介绍</a></div></div>
 </article></div>
 </section>
 </main>
